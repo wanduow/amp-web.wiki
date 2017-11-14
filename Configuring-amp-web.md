@@ -31,7 +31,9 @@ The default configuration file `/etc/nntsc/nntsc.conf` should work without modif
 There are two options that might be of interest to a regular user: `commitfreq` and `keepdata`.
 
 #### commitfreq
-This is the number of messages received before they are committed to the database and available on the website. If you have a small number of monitors performing a small number of tests then too large a value of `commitfreq` could cause significant delays between data being reported and data being available to view. Lowering the value too far could however reduce performance, as commits are made to the database more frequently.
+This is the number of messages received before they are committed to the database and available on the website. If you have a small number of monitors performing a small number of tests then too large a value of `commitfreq` could cause significant delays between data being reported and data being available to view. Lowering the value too far could however reduce performance, as commits are made to the database more frequently. Changing this requires restarting `nntsc`:
+
+    $ sudo systemctl restart nntsc.service
 
 #### keepdata
 The duration to store data in the database. Data older than this is removed. Specify this as an InfluxDB relative time, e.g. `365d` to store data for 365 days. Useful duration suffixes include `h` for hours, `d` for days and `w` for weeks. Changing this requires updating the underlying InfluxDB database:
