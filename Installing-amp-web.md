@@ -18,7 +18,7 @@ Install `rabbitmq-server` on Debian/Ubuntu using the [official instructions](htt
     $ sudo apt-get update
     $ sudo apt-get install rabbitmq-server
 
-The configuration file `/etc/rabbitmq/rabbitmq.config` will need to be updated with the location of SSL credentials that are trusted by the clients - this example assumes that you are using the amppki package and that the generated keys/certificates are installed in the default locations. It will allow `PLAIN` connections with usernames and passwords from the local machine, but any connections from remote hosts must use SSL.
+The configuration file `/etc/rabbitmq/rabbitmq.config` will need to be updated with the location of SSL credentials that are trusted by the clients - this example assumes that you are using the `amppki` package and that the CA certificate is installed in the default location (see [Configuring amp-web](https://github.com/wanduow/amp-web/wiki/Configuring-amp-web/#installing-server-certificates) for more information). It will allow `PLAIN` connections with usernames and passwords from the local machine, but any connections from remote hosts must use SSL.
 
      [
       {ssl, [{versions, ['tlsv1.2']}]},
@@ -35,9 +35,9 @@ The configuration file `/etc/rabbitmq/rabbitmq.config` will need to be updated w
         {tcp_listeners, [{"localhost", 5672}]},
         {ssl_listeners, [5671]},
         {ssl_options, [
-                       {cacertfile,"/path/to/cacert.pem"},
-                       {certfile,"/path/to/cert.pem"},
-                       {keyfile,"/path/to/key.pem"},
+                       {cacertfile,"/etc/amppki/cacert.pem"},
+                       {certfile,"/etc/rabbitmq/keys/amppki-cert.pem"},
+                       {keyfile,"/etc/rabbitmq/keys/amppki-key.pem"},
                        {verify,verify_peer},
                        {fail_if_no_peer_cert,true},
                        {honor_cipher_order,true},
