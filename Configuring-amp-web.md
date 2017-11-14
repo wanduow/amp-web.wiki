@@ -1,6 +1,28 @@
 ## Installing Server Certificates
 
-TODO
+Create a directory to store the SSL keys that will be used by RabbitMQ and `amppki`, for example:
+
+    $ sudo mkdir /etc/rabbitmq/keys
+    $ sudo chown rabbitmq: /etc/rabbitmq/keys/
+    $ sudo chmod o-rwx /etc/rabbitmq/keys/
+
+The `amppki` package creates a certificate based on the fully qualified domain name when it is installed. It is important that this matches the name that clients will be using when connecting to the server otherwise the SSL connections will be rejected. If this is properly set then you can now just copy it into place:
+
+    $ sudo cp /etc/amppki/certs/amppki-cert.pem /etc/rabbitmq/keys/
+    $ sudo cp /etc/amppki/private/amppki-key.pem /etc/rabbitmq/keys/
+
+If the FQDN isn't set correctly then you need to generate a new certificate with the correct name and copy that instead:
+
+    $ sudo ampca generate <FQDN>
+    $ sudo cp /etc/amppki/certs/<FQDN>.03.pem /etc/rabbitmq/keys/
+    $ sudo cp /etc/amppki/private/<FQDN>.pem /etc/rabbitmq/keys/
+
+Make sure that the RabbitMQ configuration file `/etc/rabbitmq/rabbitmq.config` and the `amppki` configuration file `/usr/share/amppki/amppki.conf` have the correct paths to the certificate and key files. If you change either of the configuration files then you should restart the appropriate daemon:
+
+    $ sudo systemctl restart rabbitmq-server.service
+    $ sudo systemctl restart apache2.service
+
+
 
 ## Configure nntsc
 
